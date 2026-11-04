@@ -2,9 +2,9 @@
 
 ## ▶ Quick Resume
 
-**Last touched: 2026-11-04 · Steps done: 4 / 48**
+**Last touched: 2026-11-04 · Steps done: 5 / 48**
 
-**Next action:** M1 step 1: Hello world, your first route and controller.
+**Next action:** M1 step 2: route parameters (`/expense/{id}`).
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
@@ -73,6 +73,9 @@ Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP 
 
 _(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
 
+- **2026-11-04** — Ch4: first route and controller (`HomeController`, `#[Route('/')]`).
+  Gap: forgot `new` before `Response`. Read the red debug page ("undefined function") and
+  fixed it alone. `/hello` returns 404 because no route matches it.
 - **2026-11-04** — Ch3: Docker dev setup. Typed `Dockerfile.dev` (php:8.4-cli-alpine plus
   pdo_pgsql) and `compose.yaml` (app on 8000, db on 5433, because the blog already uses 5432).
   The localhost:8000 welcome page works. Commit 090a4ea.
