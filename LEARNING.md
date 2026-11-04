@@ -1,0 +1,86 @@
+# Learning Log — expensetracker
+
+## ▶ Quick Resume
+
+**Last touched: 2026-11-04 · Steps done: 4 / 48**
+
+**Next action:** M1 step 1: Hello world, your first route and controller.
+Start the containers first with `docker compose up -d`.
+
+- Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
+- Lab Notebook (one chapter per lesson): https://claude.ai/artifact/F6kAmWhSbUugQq5ANEEWyp
+
+---
+
+## Why this project
+
+The goal is to learn Symfony by rebuilding the expense tracker from a clean start, then ship it
+with the skills from the blog (Docker, GitHub Actions, Postgres, VPS deploy, backups).
+Learning comes first, features second.
+
+The old practice code (Symfony 7.4 webapp, UX and Live Components) is kept on the
+`old-practice` branch as a reference. To read an old file without switching branch:
+`git show old-practice:src/Controller/CategoryController.php`
+
+## How we work
+
+- You type all the app code. Claude teaches and reviews.
+- One small lesson per session, 10 to 20 minutes. Each lesson ends with a guess, then you try it.
+- Every lesson gets a chapter in the Lab Notebook.
+- Log each lesson below as soon as it's done, even if it's only half finished.
+
+## Stack
+
+| Piece | Version | Where |
+|---|---|---|
+| Symfony | 8.1 | skeleton; packages are added when a lesson needs them |
+| PHP | 8.4 | inside the `app` container (your PC has 8.3, which isn't used) |
+| Postgres | 16 | the `db` container: `localhost:5433` from your PC, `db:5432` from the app |
+| Templates | Twig | no Symfony UX until M9 |
+
+Everyday commands:
+
+```bash
+docker compose up -d                          # start
+docker compose down                           # stop (data is kept)
+docker compose exec app php bin/console ...   # run the console
+docker compose exec app composer require ...  # add a package
+```
+
+## Roadmap
+
+<details>
+<summary>M0 — Fresh start ✅</summary>
+
+Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP + Postgres) → this log.
+</details>
+
+<details>
+<summary>M1–M9 (one milestone at a time, don't read ahead)</summary>
+
+- M1: Pages: routes, controllers, Twig, layouts, links
+- M2: Doctrine: entities, migrations, relations
+- M3: Forms and CRUD: validation, POST + CSRF delete, flash messages
+- M4: Users and security: login, only your own data, voters, roles in the DB
+- M5: Dashboard: totals, money done right, balance, filters
+- M6: Tests and CI: PHPUnit, functional tests, GitHub Actions
+- M7: Ship it: prod image, subdomain + Nginx + HTTPS, migrations on deploy, backups
+- M8 (later): Symfony API + Next.js frontend
+- M9 (later): Symfony UX (Turbo, Stimulus)
+</details>
+
+## Progress Log
+
+_(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
+
+- **2026-11-04** — Ch3: Docker dev setup. Typed `Dockerfile.dev` (php:8.4-cli-alpine plus
+  pdo_pgsql) and `compose.yaml` (app on 8000, db on 5433, because the blog already uses 5432).
+  The localhost:8000 welcome page works. Commit 090a4ea.
+- **2026-11-04** — Ch2: cleared `main` and created a fresh Symfony 8.1.11 skeleton through
+  the `composer:2` image, because local PHP 8.3 is too old. Composer refuses a folder that
+  isn't empty, so the project was created in `skeleton/` and copied up.
+- **2026-11-04** — Ch1: saved the old practice code on `old-practice` (f40f40a). Moved the
+  Mailtrap password out of `.env` into `.env.local`. Guessed right that the controllers
+  disappear from `main`.
+- **2026-11-04** — Plan agreed: restart on Symfony 8.1 with Twig first, Postgres, and the same
+  together-mode workflow as the blog.
