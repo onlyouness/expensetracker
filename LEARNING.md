@@ -2,9 +2,9 @@
 
 ## ▶ Quick Resume
 
-**Last touched: 2026-11-05 · Steps done: 7 / 48**
+**Last touched: 2026-11-05 · Steps done: 9 / 48**
 
-**Next action:** M1 step 4: a base layout with blocks (`{% extends %}`).
+**Next action:** M2 step 1: connect Symfony to Postgres (install Doctrine, `DATABASE_URL`).
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
@@ -50,7 +50,7 @@ docker compose exec app composer require ...  # add a package
 ## Roadmap
 
 <details>
-<summary>M0 — Fresh start ✅</summary>
+<summary>M0 — Fresh start ✅ · M1 — Pages ✅</summary>
 
 Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP + Postgres) → this log.
 </details>
@@ -73,6 +73,12 @@ Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP 
 
 _(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
 
+- **2026-11-05** — Ch8: menu links with `path()` in `base.html.twig` (Home + Expense 1, using
+  `{'id': 1}`). Saw that changing the route URL doesn't break `path()` links, and that a missing
+  `id` gives a loud 500. **M1 complete.**
+- **2026-11-05** — Ch7: one layout for every page. Added a header and footer to `base.html.twig`.
+  Both `expense/show` and `home/index` now extend it. Wrote the home page conversion without
+  code to copy. Routes now follow `app_<topic>_<action>` (`app_home_index`, `app_expense_show`).
 - **2026-11-05** — Ch6: first Twig template. `composer require twig`, then
   `ExpenseController extends AbstractController` and `render()`. Found auto-escaping, then
   used `|raw` to turn it off (fine for hard-coded text, never for user data).
