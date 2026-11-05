@@ -2,9 +2,9 @@
 
 ## ▶ Quick Resume
 
-**Last touched: 2026-11-05 · Steps done: 6 / 48**
+**Last touched: 2026-11-05 · Steps done: 7 / 48**
 
-**Next action:** M1 step 3: your first Twig template (`composer require twig`).
+**Next action:** M1 step 4: a base layout with blocks (`{% extends %}`).
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
@@ -73,6 +73,10 @@ Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP 
 
 _(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
 
+- **2026-11-05** — Ch6: first Twig template. `composer require twig`, then
+  `ExpenseController extends AbstractController` and `render()`. Found auto-escaping, then
+  used `|raw` to turn it off (fine for hard-coded text, never for user data).
+  Open: route still named `expense_show`, and the template path has a leading `/`.
 - **2026-11-05** — Ch5: route parameters. `ExpenseController::show(int $id)` on
   `/expense/{id}` with `requirements: ['id' => '\d+']`. `/expense/abc` now stops at the router
   ("No route found") instead of failing in the controller ("parameter is invalid").
