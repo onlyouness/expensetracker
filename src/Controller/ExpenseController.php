@@ -5,7 +5,7 @@ namespace App\Controller;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-class ExpenseController 
+class ExpenseController extends AbstractController
 {
     #[Route('/expense/{id}',name:'expense_show',requirements: ['id' => '\d+'])]
     public function show(int $id) : Response
