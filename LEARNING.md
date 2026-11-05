@@ -2,9 +2,9 @@
 
 ## ▶ Quick Resume
 
-**Last touched: 2026-11-04 · Steps done: 5 / 48**
+**Last touched: 2026-11-05 · Steps done: 6 / 48**
 
-**Next action:** M1 step 2: route parameters (`/expense/{id}`).
+**Next action:** M1 step 3: your first Twig template (`composer require twig`).
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
@@ -73,6 +73,10 @@ Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP 
 
 _(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
 
+- **2026-11-05** — Ch5: route parameters. `ExpenseController::show(int $id)` on
+  `/expense/{id}` with `requirements: ['id' => '\d+']`. `/expense/abc` now stops at the router
+  ("No route found") instead of failing in the controller ("parameter is invalid").
+  Note: the route is named `expense_show`, while home uses `app_home`. Pick one naming style.
 - **2026-11-04** — Ch4: first route and controller (`HomeController`, `#[Route('/')]`).
   Gap: forgot `new` before `Response`. Read the red debug page ("undefined function") and
   fixed it alone. `/hello` returns 404 because no route matches it.
