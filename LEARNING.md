@@ -2,9 +2,9 @@
 
 ## ▶ Quick Resume
 
-**Last touched: 2026-11-05 · Steps done: 9 / 48**
+**Last touched: 2026-11-05 · Steps done: 10 / 48**
 
-**Next action:** M2 step 1: connect Symfony to Postgres (install Doctrine, `DATABASE_URL`).
+**Next action:** M2 step 2: your first entity, `Expense`.
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
@@ -73,6 +73,10 @@ Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP 
 
 _(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
 
+- **2026-11-05** — Ch9: installed Doctrine (`symfony/orm-pack`) after setting
+  `extra.symfony.docker false`, so the recipe didn't add a second Postgres. `DATABASE_URL` in
+  `.env.local` points to `db:5432/expensetracker`, and `dbal:run-sql` confirms it connects.
+  Tip: `.env.local` is a full copy of the old `.env`. It only needs the lines you override.
 - **2026-11-05** — Ch8: menu links with `path()` in `base.html.twig` (Home + Expense 1, using
   `{'id': 1}`). Saw that changing the route URL doesn't break `path()` links, and that a missing
   `id` gives a loud 500. **M1 complete.**
