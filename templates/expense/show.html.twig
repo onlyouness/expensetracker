@@ -1,1 +1,10 @@
-<p>Hello World, this is my {{ app_name|raw }} and here is the expense ID <strong>{{ id }}</strong> </p>
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Expense {{ id }}
+{% endblock %}
+
+{% block body %}
+ <h1>Expense number {{ id }}</h1>
+{% endblock %}
+
