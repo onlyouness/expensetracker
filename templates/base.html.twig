@@ -18,7 +18,13 @@
         {% endif %}
     </head>
     <body>
-        <header><strong>Expense Tracker</strong></header>
+        <header>
+            <strong>Expense Tracker</strong>
+            <nav>
+                <a href="{{ path('app_home_index') }}">Home</a>
+                <a href="{{ path('app_expense_show',{'id':1}) }}">Expense</a>
+            </nav>
+        </header>
         <main>
             {% block body %}{% endblock %}
         </main>
