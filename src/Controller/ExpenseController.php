@@ -13,19 +13,9 @@ use Symfony\Component\Routing\Attribute\Route;
 class ExpenseController extends AbstractController
 {
     #[Route('/expense', name: 'app_expense_index')]
-    public function index(Request $request,ExpenseRepository $expense,EntityManagerInterface $em) : Response
+    public function index(ExpenseRepository $expenseRepository) : Response
     {
-        if($request->query->has('create')){
-            $expenseObject = new Expense();
-            $expenseObject->setDescription('Parking')
-            ->setAmount('23.00')
-            ->setSpentAt(new \DateTimeImmutable());
-            $em->persist($expenseObject);
-            $em->flush();
-            
-        }
-        $expenses = $expense->findBy([],['spentAt'=>'DESC']);
-        // $expenses = $expense->findByAmountAtMost(25);
+        $expenses = $expenseRepository->findBy([],['spentAt'=>'DESC']);
         return $this->render('expense/index.html.twig', [
             'expenses' => $expenses
         ]);
@@ -36,8 +26,7 @@ class ExpenseController extends AbstractController
     {
         $expense = $$expenseRepository->find($id);
         if(!$expense){
-            $this->addFlash('error','This expense do not exists');
-            return $this->redirectToRoute('app_expense_index');
+            throw $this->createNotFoundException('Expense not found');
         }
         return $this->render('expense/show.html.twig', [
             'expense' => $expense,

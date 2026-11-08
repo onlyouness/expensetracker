@@ -23,7 +23,7 @@ class ExpenseRepository extends ServiceEntityRepository
     public function findByAmountAtMost(string $amount) : array
     {
         return $this->createQueryBuilder('r')
-            ->where('r.amount < :amount')
+            ->where('r.amount  <= :amount')
             ->orderBy('r.amount','DESC')
             ->setParameter('amount',$amount)
             ->getQuery()
