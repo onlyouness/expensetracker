@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Expenses{% endblock %}
+
+{% block body %}
+    <div class="container">
+        {% for expense in expenses %}
+            <div>
+                <h2>{{ expense.description }}</h2>
+                <p>Amount: {{ expense.amount }}</p>
+                <a href="{{ path('app_expense_show', {'id': expense.id}) }}">Show More</a>
+            </div>
+        {% else %}
+            <p>No Expense For Now </p>
+        {% endfor %}
+    </div>
+    
+{% endblock %}

@@ -1,10 +1,15 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}
-    Expense {{ id }}
+    Expense {{ expense.description }}
 {% endblock %}
 
 {% block body %}
- <h1>Expense number {{ id }}</h1>
+    <div>
+        <h1>{{ expense.description }}</h1>
+        <p>Amount: {{ expense.amount }}</p>
+        <p>Date: {{ expense.spentAt|date('d M Y') }}</p>
+        <a href="{{ path('app_expense_index') }}">Back to list</a>
+    </div>
 {% endblock %}
 

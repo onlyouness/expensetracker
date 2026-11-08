@@ -2,9 +2,9 @@
 
 ## ▶ Quick Resume
 
-**Last touched: 2026-11-05 · Steps done: 10 / 48**
+**Last touched: 2026-11-08 · Steps done: 12 / 48**
 
-**Next action:** M2 step 2: your first entity, `Expense`.
+**Next action:** M2 step 4: read rows on a page (repository `find` / `findBy`).
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
@@ -73,6 +73,11 @@ Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP 
 
 _(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
 
+- **2026-11-08** — Ch11: first migration. `make:migration` wrote `CREATE TABLE expense`, read it,
+  then ran `doctrine:migrations:migrate`. The table has `spent_at DATE` and `amount NUMERIC(10,2)`.
+- **2026-11-08** — Ch10: `Expense` entity via `make:entity` (maker installed with `--dev`).
+  Gap: accepted the maker's default `datetime_immutable` for `spentAt`. Fixed it to
+  `DATE_IMMUTABLE` before the first migration, so it cost nothing.
 - **2026-11-05** — Ch9: installed Doctrine (`symfony/orm-pack`) after setting
   `extra.symfony.docker false`, so the recipe didn't add a second Postgres. `DATABASE_URL` in
   `.env.local` points to `db:5432/expensetracker`, and `dbal:run-sql` confirms it connects.
