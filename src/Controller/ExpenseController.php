@@ -12,9 +12,11 @@ class ExpenseController extends AbstractController
     #[Route('/expense', name: 'app_expense_index')]
     public function index(ExpenseRepository $expenseRepository) : Response
     {
+        $total = $expenseRepository->findTotalAmounts();
         $expenses = $expenseRepository->findBy([],['spentAt'=>'DESC']);
         return $this->render('expense/index.html.twig', [
-            'expenses' => $expenses
+            'expenses' => $expenses,
+            'total'=> $total
         ]);
     }
 

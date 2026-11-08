@@ -4,6 +4,7 @@
 
 {% block body %}
     <div class="container">
+        <h4>Total Expenses: {{ total }}</h4>
         {% for expense in expenses %}
             <div>
                 <h2>{{ expense.description }}</h2>

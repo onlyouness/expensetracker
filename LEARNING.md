@@ -2,9 +2,9 @@
 
 ## ▶ Quick Resume
 
-**Last touched: 2026-11-08 · Steps done: 12 / 48**
+**Last touched: 2026-11-08 · Steps done: 13 / 48**
 
-**Next action:** M2 step 4: read rows on a page (repository `find` / `findBy`).
+**Next action:** M2 step 5: a relation, Category and Expense (ManyToOne).
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
@@ -73,6 +73,11 @@ Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP 
 
 _(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
 
+- **2026-11-08** — Ch12: list and detail pages read from the DB (`findBy` newest first, `find` plus
+  `createNotFoundException`). Explored on my own: `persist`/`flush`, a QueryBuilder method
+  `findByAmountAtMost`, and a `SUM` total. Gaps found in review, all fixed: data was written on a GET
+  (`?create`), not-found redirected instead of returning 404, `$$` and a missing `)` gave 500s.
+  New habit: check every page's status before committing.
 - **2026-11-08** — Ch11: first migration. `make:migration` wrote `CREATE TABLE expense`, read it,
   then ran `doctrine:migrations:migrate`. The table has `spent_at DATE` and `amount NUMERIC(10,2)`.
 - **2026-11-08** — Ch10: `Expense` entity via `make:entity` (maker installed with `--dev`).

@@ -29,6 +29,22 @@ class ExpenseRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    /**
+     * get the total amount of all expenses
+     *
+     * @return string
+     */
+    public function findTotalAmounts(): string
+    {
+        return $this->createQueryBuilder('r')
+            ->select('COALESCE(SUM(r.amount), 0) AS total')
+            ->getQuery()
+            ->getSingleScalarResult();
+             
+    }
+
+
     //    /**
     //     * @return Expense[] Returns an array of Expense objects
     //     */
