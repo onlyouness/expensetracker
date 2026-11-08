@@ -8,6 +8,7 @@
         {% for expense in expenses %}
             <div>
                 <h2>{{ expense.description }}</h2>
+                <span>{{ expense.category.name ?? 'No category' }}</span>
                 <p>Amount: {{ expense.amount }}</p>
                 <a href="{{ path('app_expense_show', {'id': expense.id}) }}">Show More</a>
             </div>
