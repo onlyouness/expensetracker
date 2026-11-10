@@ -2,9 +2,9 @@
 
 ## ▶ Quick Resume
 
-**Last touched: 2026-11-08 · Steps done: 13 / 48**
+**Last touched: 2026-11-08 · Steps done: 14 / 48**
 
-**Next action:** M2 step 5: a relation, Category and Expense (ManyToOne).
+**Next action:** M3 step 1: a form type for Expense (`composer require form`, `make:form`).
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
@@ -50,7 +50,7 @@ docker compose exec app composer require ...  # add a package
 ## Roadmap
 
 <details>
-<summary>M0 — Fresh start ✅ · M1 — Pages ✅</summary>
+<summary>M0 — Fresh start ✅ · M1 — Pages ✅ · M2 — Doctrine ✅</summary>
 
 Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP + Postgres) → this log.
 </details>
@@ -73,6 +73,10 @@ Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP 
 
 _(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
 
+- **2026-11-08** — Ch13: `Category` entity plus `Expense` ManyToOne `category` (nullable, because
+  existing rows have none). The migration added `category_id` with a foreign key and an index.
+  Linked rows with SQL. Twig prints `expense.category.name ?? 'No category'` on the list and the
+  detail page. **M2 complete.**
 - **2026-11-08** — Ch12: list and detail pages read from the DB (`findBy` newest first, `find` plus
   `createNotFoundException`). Explored on my own: `persist`/`flush`, a QueryBuilder method
   `findByAmountAtMost`, and a `SUM` total. Gaps found in review, all fixed: data was written on a GET
