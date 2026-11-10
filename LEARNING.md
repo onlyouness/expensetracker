@@ -2,9 +2,9 @@
 
 ## ▶ Quick Resume
 
-**Last touched: 2026-11-08 · Steps done: 14 / 48**
+**Last touched: 2026-11-11 · Steps done: 17 / 48**
 
-**Next action:** M3 step 1: a form type for Expense (`composer require form`, `make:form`).
+**Next action:** M3: validation rules (NotBlank, Positive) and showing errors.
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
@@ -73,6 +73,11 @@ Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP 
 
 _(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
 
+- **2026-11-11** — Ch14 and beyond: `ExpenseFormType` (`choice_label` set to `name`) and
+  `/expense/create` with `handleRequest` → `isSubmitted && isValid` → `persist`/`flush` → flash →
+  redirect (Post/Redirect/Get). The flash loop is in `base.html.twig`, and the first expense was saved
+  through the form. Profiler added in require-dev. Still open: no CSRF token
+  (`security-csrf` not installed) and no server-side validation.
 - **2026-11-08** — Ch13: `Category` entity plus `Expense` ManyToOne `category` (nullable, because
   existing rows have none). The migration added `category_id` with a foreign key and an index.
   Linked rows with SQL. Twig prints `expense.category.name ?? 'No category'` on the list and the
