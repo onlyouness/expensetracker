@@ -1,8 +1,9 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Create Expense {% endblock %}
+{% block title %}Create Expense{% endblock %}
 
 {% block body %}
+    <h1>New expense</h1>
     {{ form_start(form) }}
         {{ form_widget(form) }}
         <button type="submit">Save</button>

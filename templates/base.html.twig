@@ -25,7 +25,12 @@
                 <a href="{{ path('app_expense_index') }}">Expense</a>
             </nav>
         </header>
+        
         <main>
+            {% for message in app.flashes('success') %}
+                <p>{{ message }}</p>
+            {% endfor %}
+
             {% block body %}{% endblock %}
         </main>
         <footer>Learning Symfony · 2026</footer>
