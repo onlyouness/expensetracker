@@ -4,8 +4,5 @@
 
 {% block body %}
     <h1>New expense</h1>
-    {{ form_start(form) }}
-        {{ form_widget(form) }}
-        <button type="submit">Save</button>
-    {{ form_end(form) }}
+    {{ include('expense/_form.html.twig') }}
 {% endblock %}

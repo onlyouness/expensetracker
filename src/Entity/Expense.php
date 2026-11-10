@@ -42,7 +42,7 @@ class Expense
         return $this->description;
     }
 
-    public function setDescription(string $description): static
+    public function setDescription(?string $description): static
     {
         $this->description = $description;
 
@@ -54,7 +54,7 @@ class Expense
         return $this->amount;
     }
 
-    public function setAmount(string $amount): static
+    public function setAmount(?string $amount): static
     {
         $this->amount = $amount;
 
@@ -66,7 +66,7 @@ class Expense
         return $this->spentAt;
     }
 
-    public function setSpentAt(\DateTimeImmutable $spentAt): static
+    public function setSpentAt(?\DateTimeImmutable $spentAt): static
     {
         $this->spentAt = $spentAt;
 

@@ -52,10 +52,9 @@ class ExpenseController extends AbstractController
         ]);
     }
 
-    #[Route('expense/edit/{id}', name: 'app_expense_edit', requirements: ['id' => '\d+'])]
-    public function edit(int $id, Request $request, EntityManagerInterface $em): Response
+    #[Route('/expense/edit/{id}', name: 'app_expense_edit', requirements: ['id' => '\d+'])]
+    public function edit(Expense $expense, Request $request, EntityManagerInterface $em): Response
     {
-        $expense = $em->getRepository(Expense::class)->find($id);
         $expenseForm = $this->createForm(ExpenseFormType::class, $expense);
         $expenseForm->handleRequest($request);
         if ($expenseForm->isSubmitted() && $expenseForm->isValid()) {
@@ -63,18 +62,19 @@ class ExpenseController extends AbstractController
             $this->addFlash('success', 'Expense Edited Successfully');
             return $this->redirectToRoute('app_expense_index');
         }
-        return $this->render('expense/create.html.twig', [
+        return $this->render('expense/edit.html.twig', [
             'form' => $expenseForm,
         ]);
     }
 
-    #[Route('expense/delete/{id}', name: 'app_expense_delete', requirements: ['id' => '\d+'])]
-    public function delete(int $id, EntityManagerInterface $em): Response
-    {
-        $expense = $em->getRepository(Expense::class)->find($id);
+    #[Route('/expense/delete/{id}', name: 'app_expense_delete', requirements: ['id' => '\d+'],methods:['POST'])]
+    public function delete(Expense $expense, Request $request, EntityManagerInterface $em): Response
+{
+    if ($this->isCsrfTokenValid('delete'.$expense->getId(), $request->getPayload()->getString('_token'))) {
         $em->remove($expense);
         $em->flush();
-        $this->addFlash('success', 'Expense Deleted Successfully');
-        return $this->redirectToRoute('app_expense_index');
+        $this->addFlash('success', 'Expense deleted');
     }
+    return $this->redirectToRoute('app_expense_index');
+}
 }

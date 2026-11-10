@@ -2,9 +2,9 @@
 
 ## ▶ Quick Resume
 
-**Last touched: 2026-11-11 · Steps done: 17 / 48**
+**Last touched: 2026-11-11 · Steps done: 20 / 48**
 
-**Next action:** M3: validation rules (NotBlank, Positive) and showing errors.
+**Next action:** M4 step 1: User entity and password hashing (`make:user`).
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
@@ -50,7 +50,7 @@ docker compose exec app composer require ...  # add a package
 ## Roadmap
 
 <details>
-<summary>M0 — Fresh start ✅ · M1 — Pages ✅ · M2 — Doctrine ✅</summary>
+<summary>M0 — Fresh start ✅ · M1 — Pages ✅ · M2 — Doctrine ✅ · M3 — Forms &amp; CRUD ✅</summary>
 
 Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP + Postgres) → this log.
 </details>
@@ -73,6 +73,13 @@ Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP 
 
 _(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
 
+- **2026-11-11** — Ch16 and the delete lesson: edit and delete. Edit takes `Expense $expense` (automatic
+  404), calls only `flush()`, uses nullable setters, and shares a `_form.html.twig` partial with create.
+  Delete is POST-only with a CSRF token (`symfony/security-csrf`, `isCsrfTokenValid`).
+  Gaps found in review, all fixed: the first delete was a GET form with no CSRF (a URL could
+  delete), edit/delete with a missing id gave a 200 or a 500. **M3 complete.**
+- **2026-11-11** — Ch15: server-side validation (`NotBlank`, `Length`, `Positive`, `NotNull`).
+  Without it, an empty description was only stopped by Postgres NOT NULL, as a 500.
 - **2026-11-11** — Ch14 and beyond: `ExpenseFormType` (`choice_label` set to `name`) and
   `/expense/create` with `handleRequest` → `isSubmitted && isValid` → `persist`/`flush` → flash →
   redirect (Post/Redirect/Get). The flash loop is in `base.html.twig`, and the first expense was saved
