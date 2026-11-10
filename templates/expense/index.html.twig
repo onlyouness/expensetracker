@@ -14,6 +14,10 @@
                 <span>{{ expense.category.name ?? 'No category' }}</span>
                 <p>Amount: {{ expense.amount }}</p>
                 <a href="{{ path('app_expense_show', {'id': expense.id}) }}">Show More</a>
+                <a href="{{ path('app_expense_edit',{'id':expense.id}) }}">Edit</a>
+                <form action="{{ path('app_expense_delete',{'id':expense.id}) }}">
+                    <button type="submit">Delete</button>
+                </form>
             </div>
         {% else %}
             <p>No Expense For Now </p>
