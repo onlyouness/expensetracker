@@ -67,14 +67,14 @@ class ExpenseController extends AbstractController
         ]);
     }
 
-    #[Route('/expense/delete/{id}', name: 'app_expense_delete', requirements: ['id' => '\d+'],methods:['POST'])]
+    #[Route('/expense/delete/{id}', name: 'app_expense_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
     public function delete(Expense $expense, Request $request, EntityManagerInterface $em): Response
-{
-    if ($this->isCsrfTokenValid('delete'.$expense->getId(), $request->getPayload()->getString('_token'))) {
-        $em->remove($expense);
-        $em->flush();
-        $this->addFlash('success', 'Expense deleted');
+    {
+        if ($this->isCsrfTokenValid('delete' . $expense->getId(), $request->getPayload()->getString('_token'))) {
+            $em->remove($expense);
+            $em->flush();
+            $this->addFlash('success', 'Expense deleted');
+        }
+        return $this->redirectToRoute('app_expense_index');
     }
-    return $this->redirectToRoute('app_expense_index');
-}
 }
