@@ -2,9 +2,9 @@
 
 ## ▶ Quick Resume
 
-**Last touched: 2026-11-11 · Steps done: 20 / 48**
+**Last touched: 2026-11-11 · Steps done: 21 / 48**
 
-**Next action:** M4 step 1: User entity and password hashing (`make:user`).
+**Next action:** M4 step 2: registration form (`/register`, Ch18).
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
@@ -73,6 +73,9 @@ Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP 
 
 _(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
 
+- **2026-11-11** — Ch17: `composer require security` and `make:user` (email as the identifier,
+  hashed password). The migration created the `"user"` table (quoted because `user` is a reserved word)
+  with a unique email. `security:hash-password` shows `$2y$13$…` hashes. Nothing is protected yet.
 - **2026-11-11** — Ch16 and the delete lesson: edit and delete. Edit takes `Expense $expense` (automatic
   404), calls only `flush()`, uses nullable setters, and shares a `_form.html.twig` partial with create.
   Delete is POST-only with a CSRF token (`symfony/security-csrf`, `isCsrfTokenValid`).
