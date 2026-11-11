@@ -24,6 +24,13 @@
                 <a href="{{ path('app_home_index') }}">Home</a>
                 <a href="{{ path('app_expense_index') }}">Expense</a>
             </nav>
+            {% if app.user %}
+                <span>{{ app.user.userIdentifier }}</span>
+                <a href="{{ path('app_security_logout') }}">Log out</a>
+            {% else %}
+                <a href="{{ path('app_security_login') }}">Log in</a>
+                <a href="{{ path('app_registration_register') }}">Register</a>
+            {% endif %}
         </header>
         
         <main>
