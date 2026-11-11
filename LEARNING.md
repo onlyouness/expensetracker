@@ -2,9 +2,9 @@
 
 ## ▶ Quick Resume
 
-**Last touched: 2026-11-11 · Steps done: 21 / 48**
+**Last touched: 2026-11-11 · Steps done: 22 / 48**
 
-**Next action:** M4 step 2: registration form (`/register`, Ch18).
+**Next action:** M4 step 3: login and logout with `form_login`.
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
@@ -73,6 +73,10 @@ Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP 
 
 _(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
 
+- **2026-11-11** — Ch18: `/register` with `RegistrationFormType` (`plainPassword` unmapped, NotBlank +
+  Length min 8), hashed with `UserPasswordHasherInterface`, `Assert\Email` on email.
+  Gap found in review, fixed: no `UniqueEntity`, so a duplicate email hit the DB unique index (500).
+  Learned: `ORM\UniqueConstraint` = the table's last line of defence, `UniqueEntity` = the form message.
 - **2026-11-11** — Ch17: `composer require security` and `make:user` (email as the identifier,
   hashed password). The migration created the `"user"` table (quoted because `user` is a reserved word)
   with a unique email. `security:hash-password` shows `$2y$13$…` hashes. Nothing is protected yet.
