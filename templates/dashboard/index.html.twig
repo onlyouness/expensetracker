@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block body %}
+
+    <div class="">
+        <div>
+            <h1>Expense Stats</h1>
+            <span>{{ total }}</span>
+        </div>
+        <table>
+            {% for row in byCategory %}
+                <tr><td>{{ row.category }}</td><td>{{ row.total }}</td></tr>
+            {% else %}
+                <tr><td colspan="2">No expenses yet.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+{% endblock %}

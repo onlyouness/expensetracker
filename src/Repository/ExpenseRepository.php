@@ -6,6 +6,7 @@ use App\Entity\Expense;
 use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use Symfony\Flex\Response;
 
 /**
  * @extends ServiceEntityRepository<Expense>
@@ -44,6 +45,19 @@ class ExpenseRepository extends ServiceEntityRepository
             ->setParameter('owner', $owner)
             ->getQuery()
             ->getSingleScalarResult();
+    }
+
+    public function findTotalsByCategory(User $owner): array
+    {
+        return $this->createQueryBuilder('r')
+            ->select("COALESCE(c.name, 'No category') AS category", 'SUM(r.amount) AS total')
+            ->leftJoin('r.category', 'c')
+            ->where('r.owner = :owner')
+            ->groupBy('c.id, c.name')
+            ->orderBy('total', 'DESC')
+            ->setParameter('owner', $owner)
+            ->getQuery()
+            ->getArrayResult();
     }
 
 

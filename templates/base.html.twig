@@ -23,6 +23,10 @@
             <nav>
                 <a href="{{ path('app_home_index') }}">Home</a>
                 <a href="{{ path('app_expense_index') }}">Expense</a>
+                {% if app.user %}
+                    <a href="{{ path('app_dashboard_index') }}">Dashboard</a>
+                {% endif %}
+                
                 {% if is_granted('ROLE_ADMIN') %}
                     <a href="{{ path('app_admin_index') }}">Admin</a>
                 {% endif %}
