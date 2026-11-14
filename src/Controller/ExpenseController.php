@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Expense;
 use App\Form\ExpenseFormType;
 use App\Repository\ExpenseRepository;
+use App\Security\Voter\ExpenseVoter;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -26,18 +27,17 @@ class ExpenseController extends AbstractController
             'total' => $total
         ]);
     }
+    
     #[Route('/expense/{id}', name: 'app_expense_show', requirements: ['id' => '\d+'])]
-    public function show(int $id, ExpenseRepository $expenseRepository): Response
+    #[IsGranted(ExpenseVoter::VIEW,subject:"expense")]
+    public function show(Expense $expense): Response
     {
-        $expense = $expenseRepository->find($id);
-        if (!$expense) {
-            throw $this->createNotFoundException('Expense not found');
-        }
         return $this->render('expense/show.html.twig', [
             'expense' => $expense,
         ]);
     }
 
+    
     #[Route('/expense/create', name: "app_expense_create")]
     public function create(Request $request, EntityManagerInterface $em): Response
     {
@@ -56,6 +56,8 @@ class ExpenseController extends AbstractController
         ]);
     }
 
+
+    #[IsGranted(ExpenseVoter::EDIT,subject:"expense")]
     #[Route('/expense/edit/{id}', name: 'app_expense_edit', requirements: ['id' => '\d+'])]
     public function edit(Expense $expense, Request $request, EntityManagerInterface $em): Response
     {
@@ -71,6 +73,8 @@ class ExpenseController extends AbstractController
         ]);
     }
 
+    
+    #[IsGranted(ExpenseVoter::DELETE, subject: 'expense')]
     #[Route('/expense/delete/{id}', name: 'app_expense_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
     public function delete(Expense $expense, Request $request, EntityManagerInterface $em): Response
     {

@@ -2,9 +2,9 @@
 
 ## ▶ Quick Resume
 
-**Last touched: 2026-11-11 · Steps done: 23 / 48**
+**Last touched: 2026-11-14 · Steps done: 24 / 48**
 
-**Next action:** M4 step 4: only your own data (expenses belong to a user, fix the IDOR).
+**Next action:** M4 step 5: `ExpenseVoter` so only the owner can view/edit/delete (Ch21).
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
@@ -73,6 +73,11 @@ Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP 
 
 _(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
 
+- **2026-11-14** — Ch20: `Expense.owner` ManyToOne User. Migration 1 added the column as nullable,
+  `UPDATE` gave the old rows owner 1, and migration 2 set it NOT NULL. `#[IsGranted('ROLE_USER')]` on
+  ExpenseController, the list and `findTotalAmounts(User)` filter by owner, and create sets the owner.
+  Also reviewed the old-practice branch mistakes (IDOR, hard-coded admin, CSRF-less GET deletes, floats).
+  Still open: show/edit/delete by id don't check the owner → voter next.
 - **2026-11-11** — Ch19: login/logout with `form_login` (`enable_csrf`) and `logout` in the `main`
   firewall. `SecurityController` with `AuthenticationUtils` and a `logout(): never` stub. The header uses
   `app.user`. Asked why `_username` holds an email: the field name (form_login) and the lookup column
