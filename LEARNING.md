@@ -2,9 +2,9 @@
 
 ## ▶ Quick Resume
 
-**Last touched: 2026-11-14 · Steps done: 26 / 48**
+**Last touched: 2026-11-14 · Steps done: 27 / 48**
 
-**Next action:** M5: Dashboard (totals, money done right, balance, filters).
+**Next action:** M5 step 2: money done right (decimal strings, not floats).
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
@@ -73,6 +73,10 @@ Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP 
 
 _(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
 
+- **2026-11-14** — Ch23: `/dashboard` with `findTotalsByCategory(User)`, using `leftJoin` + `COALESCE(c.name,
+  'No category')` + `SUM` + `groupBy('c.id, c.name')` + `getArrayResult()`. The rows add up to the total.
+  Gap found in review, fixed: no `#[IsGranted]`, so a logged-out visitor got a 500 (`getUser()` null into a
+  `User` parameter). Learned: COALESCE on SUM is only needed without GROUP BY.
 - **2026-11-14** — Ch22: roles live in the DB (`UPDATE "user" SET roles = '["ROLE_ADMIN"]'`), with no
   hard-coded email. `AdminController` `/admin` behind `#[IsGranted('ROLE_ADMIN')]`, an `is_granted` Admin link in
   the header, and `role_hierarchy ROLE_ADMIN: ROLE_USER`. Saw that a role change logs the session out.
