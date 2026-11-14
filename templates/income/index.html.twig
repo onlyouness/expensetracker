@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}incomes{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <div>
+            <h4>Total incomes: {{ total }}</h4>
+            <a href="{{ path('app_income_create') }}">Create</a>
+        </div>
+        {% for income in incomes %}
+            <div>
+                <h2>{{ income.description }}</h2>
+                <span>{{ income.category.name ?? 'No category' }}</span>
+                <p>Amount: {{ income.amount }}</p>
+                <a href="{{ path('app_income_show', {'id': income.id}) }}">Show More</a>
+                <a href="{{ path('app_income_edit', {'id': income.id}) }}">Edit</a>
+                <form method="post" action="{{ path('app_income_delete', {id: income.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ income.id) }}">
+                    <button type="submit">Delete</button>
+                </form>
+            </div>
+        {% else %}
+            <p>No incomes For Now </p>
+        {% endfor %}
+    </div>
+    
+{% endblock %}
