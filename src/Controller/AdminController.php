@@ -11,7 +11,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 final class AdminController extends AbstractController
 {
     #[IsGranted('ROLE_ADMIN')]
-    #[Route('/admin', name: 'app_admin')]
+    #[Route('/admin', name: 'app_admin_index')]
     public function index(UserRepository $userRepository): Response
     {
         
