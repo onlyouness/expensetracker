@@ -25,9 +25,10 @@ class Income
     #[Assert\Positive]
     private ?string $amount = null;
 
-    #[ORM\Column]
     #[Assert\NotNull]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
     private ?\DateTimeImmutable $receivedAt = null;
+    
 
     #[ORM\ManyToOne(inversedBy: 'incomes')]
     #[ORM\JoinColumn(nullable: false)]

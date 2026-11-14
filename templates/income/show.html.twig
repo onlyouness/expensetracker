@@ -7,7 +7,6 @@
 {% block body %}
     <div>
         <h1>{{ income.description }}</h1>
-        <span>{{ income.category.name ?? 'No category' }}</span>
         <p>Amount: {{ income.amount }}</p>
         <p>Date: {{ income.receivedAt|date('d M Y') }}</p>
         <a href="{{ path('app_income_index') }}">Back to list</a>

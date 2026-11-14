@@ -32,7 +32,7 @@ final class IncomeController extends AbstractController
     public function show(Income $income): Response
     {
         return $this->render('income/show.html.twig', [
-            'incomes' => $income
+            'income' => $income
         ]);
     }
 
@@ -76,6 +76,7 @@ final class IncomeController extends AbstractController
     {
         if ($this->isCsrfTokenValid('delete' . $income->getId(), $request->getPayload()->getString('_token'))) {
             $em->remove($income);
+            $em->flush();
             $this->addFlash('success', 'Income Remove Sucessfully');
         }
         return $this->redirectToRoute('app_income_index');

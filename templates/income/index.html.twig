@@ -11,7 +11,6 @@
         {% for income in incomes %}
             <div>
                 <h2>{{ income.description }}</h2>
-                <span>{{ income.category.name ?? 'No category' }}</span>
                 <p>Amount: {{ income.amount }}</p>
                 <a href="{{ path('app_income_show', {'id': income.id}) }}">Show More</a>
                 <a href="{{ path('app_income_edit', {'id': income.id}) }}">Edit</a>
