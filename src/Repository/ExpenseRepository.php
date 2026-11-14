@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\Expense;
+use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -20,12 +21,12 @@ class ExpenseRepository extends ServiceEntityRepository
     /**
      * @return Expense[]
      */
-    public function findByAmountAtMost(string $amount) : array
+    public function findByAmountAtMost(string $amount): array
     {
         return $this->createQueryBuilder('r')
             ->where('r.amount  <= :amount')
-            ->orderBy('r.amount','DESC')
-            ->setParameter('amount',$amount)
+            ->orderBy('r.amount', 'DESC')
+            ->setParameter('amount', $amount)
             ->getQuery()
             ->getResult();
     }
@@ -35,13 +36,14 @@ class ExpenseRepository extends ServiceEntityRepository
      *
      * @return string
      */
-    public function findTotalAmounts(): string
+    public function findTotalAmounts(User $owner): string
     {
         return $this->createQueryBuilder('r')
             ->select('COALESCE(SUM(r.amount), 0) AS total')
+            ->where('r.owner = :owner')
+            ->setParameter('owner', $owner)
             ->getQuery()
             ->getSingleScalarResult();
-             
     }
 
 

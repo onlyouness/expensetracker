@@ -2,9 +2,9 @@
 
 ## ▶ Quick Resume
 
-**Last touched: 2026-11-11 · Steps done: 22 / 48**
+**Last touched: 2026-11-11 · Steps done: 23 / 48**
 
-**Next action:** M4 step 3: login and logout with `form_login`.
+**Next action:** M4 step 4: only your own data (expenses belong to a user, fix the IDOR).
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
@@ -73,6 +73,11 @@ Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP 
 
 _(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
 
+- **2026-11-11** — Ch19: login/logout with `form_login` (`enable_csrf`) and `logout` in the `main`
+  firewall. `SecurityController` with `AuthenticationUtils` and a `logout(): never` stub. The header uses
+  `app.user`. Asked why `_username` holds an email: the field name (form_login) and the lookup column
+  (provider `property: email`) are separate settings, and the `_` prefix marks framework fields.
+  Gap found in review, fixed: the `app.user` header was missing from the first commit.
 - **2026-11-11** — Ch18: `/register` with `RegistrationFormType` (`plainPassword` unmapped, NotBlank +
   Length min 8), hashed with `UserPasswordHasherInterface`, `Assert\Email` on email.
   Gap found in review, fixed: no `UniqueEntity`, so a duplicate email hit the DB unique index (500).
