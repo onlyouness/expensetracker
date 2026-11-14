@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin - Users{% endblock %}
+
+{% block body %}
+    {% for user in users %}
+        <li>{{ user.email }} · {{ user.roles|join(', ') }} · {{ user.expenses|length }} expenses</li>
+    {% endfor %}
+{% endblock %}

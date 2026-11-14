@@ -2,9 +2,9 @@
 
 ## ▶ Quick Resume
 
-**Last touched: 2026-11-14 · Steps done: 24 / 48**
+**Last touched: 2026-11-14 · Steps done: 25 / 48**
 
-**Next action:** M4 step 5: `ExpenseVoter` so only the owner can view/edit/delete (Ch21).
+**Next action:** M4 step 6: roles stored in the DB (`ROLE_ADMIN` in the `roles` column, no hard-coded email).
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
@@ -73,6 +73,10 @@ Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP 
 
 _(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
 
+- **2026-11-14** — Ch21: `ExpenseVoter` (`EXPENSE_VIEW/EDIT/DELETE`, rule: `getOwner() === $user`), plus
+  `#[IsGranted(…, subject: 'expense')]` on show, edit and delete. The other user now gets a 403. The IDOR is closed.
+  Gaps hit and fixed: the maker's switch returned false for everyone, and `show(int $id)` gave
+  "Could not find the subject" (the attribute runs before the body, so the subject must be an argument).
 - **2026-11-14** — Ch20: `Expense.owner` ManyToOne User. Migration 1 added the column as nullable,
   `UPDATE` gave the old rows owner 1, and migration 2 set it NOT NULL. `#[IsGranted('ROLE_USER')]` on
   ExpenseController, the list and `findTotalAmounts(User)` filter by owner, and create sets the owner.

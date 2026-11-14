@@ -56,7 +56,6 @@ class ExpenseController extends AbstractController
         ]);
     }
 
-
     #[IsGranted(ExpenseVoter::EDIT,subject:"expense")]
     #[Route('/expense/edit/{id}', name: 'app_expense_edit', requirements: ['id' => '\d+'])]
     public function edit(Expense $expense, Request $request, EntityManagerInterface $em): Response
