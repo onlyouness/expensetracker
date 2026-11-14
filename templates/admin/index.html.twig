@@ -3,7 +3,11 @@
 {% block title %}Admin - Users{% endblock %}
 
 {% block body %}
-    {% for user in users %}
-        <li>{{ user.email }} · {{ user.roles|join(', ') }} · {{ user.expenses|length }} expenses</li>
-    {% endfor %}
+    <h1>Users:</h1>
+    <ul>
+        {% for user in users %}
+            <li>{{ user.email }} · {{ user.roles|join(', ') }} · {{ user.expenses|length }} expenses</li>
+        {% endfor %}
+    </ul>
+  
 {% endblock %}

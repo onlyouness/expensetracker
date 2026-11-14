@@ -2,9 +2,9 @@
 
 ## ▶ Quick Resume
 
-**Last touched: 2026-11-14 · Steps done: 25 / 48**
+**Last touched: 2026-11-14 · Steps done: 26 / 48**
 
-**Next action:** M4 step 6: roles stored in the DB (`ROLE_ADMIN` in the `roles` column, no hard-coded email).
+**Next action:** M5: Dashboard (totals, money done right, balance, filters).
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
@@ -50,7 +50,7 @@ docker compose exec app composer require ...  # add a package
 ## Roadmap
 
 <details>
-<summary>M0 — Fresh start ✅ · M1 — Pages ✅ · M2 — Doctrine ✅ · M3 — Forms &amp; CRUD ✅</summary>
+<summary>M0 — Fresh start ✅ · M1 — Pages ✅ · M2 — Doctrine ✅ · M3 — Forms &amp; CRUD ✅ · M4 — Users &amp; security ✅</summary>
 
 Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP + Postgres) → this log.
 </details>
@@ -73,6 +73,13 @@ Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP 
 
 _(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
 
+- **2026-11-14** — Ch22: roles live in the DB (`UPDATE "user" SET roles = '["ROLE_ADMIN"]'`), with no
+  hard-coded email. `AdminController` `/admin` behind `#[IsGranted('ROLE_ADMIN')]`, an `is_granted` Admin link in
+  the header, and `role_hierarchy ROLE_ADMIN: ROLE_USER`. Saw that a role change logs the session out.
+  Learned: `getRoles()` (what you have) ≠ `role_hierarchy` (used only when checking).
+  Gap found in review, fixed: the link used `app_admin_index` while the route was `app_admin`. That was a
+  500 for admins only, which the logged-out curl check can't see, so click through as admin and as a user
+  before committing (tests in M6). Still open, cosmetic: the admin list has no `<ul>`/`<h1>`. **M4 complete.**
 - **2026-11-14** — Ch21: `ExpenseVoter` (`EXPENSE_VIEW/EDIT/DELETE`, rule: `getOwner() === $user`), plus
   `#[IsGranted(…, subject: 'expense')]` on show, edit and delete. The other user now gets a 403. The IDOR is closed.
   Gaps hit and fixed: the maker's switch returned false for everyone, and `show(int $id)` gave
