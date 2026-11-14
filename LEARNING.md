@@ -2,9 +2,9 @@
 
 ## ▶ Quick Resume
 
-**Last touched: 2026-11-14 · Steps done: 27 / 48**
+**Last touched: 2026-11-14 · Steps done: 28 / 48**
 
-**Next action:** M5 step 2: money done right (decimal strings, not floats).
+**Next action:** M5 step 3: incomes and the balance (`Income` entity, `BalanceCalculator` service, Ch25).
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
@@ -73,6 +73,10 @@ Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP 
 
 _(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
 
+- **2026-11-14** — Ch24: money. Floats lie (`0.1+0.2 != 0.3`, `(int)(0.29*100)` = 28). DECIMAL comes back as a
+  string on purpose. Added `bcmath` to Dockerfile.dev plus `ext-bcmath` in composer.json, and tried `bcadd` and
+  `BcMath\Number` (PHP 8.4). The dashboard got a share % column computed with Number. Learned that BCMath is
+  for money arithmetic, while a display-only percentage could be a float; kept the Number version.
 - **2026-11-14** — Ch23: `/dashboard` with `findTotalsByCategory(User)`, using `leftJoin` + `COALESCE(c.name,
   'No category')` + `SUM` + `groupBy('c.id, c.name')` + `getArrayResult()`. The rows add up to the total.
   Gap found in review, fixed: no `#[IsGranted]`, so a logged-out visitor got a 500 (`getUser()` null into a

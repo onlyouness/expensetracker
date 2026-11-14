@@ -10,8 +10,8 @@
             <span>{{ total }}</span>
         </div>
         <table>
-            {% for row in byCategory %}
-                <tr><td>{{ row.category }}</td><td>{{ row.total }}</td></tr>
+            {% for row in rows %}
+                <tr><td>{{ row.category }}</td><td>{{ row.total }}</td><td>{{ row.share }}</td></tr>
             {% else %}
                 <tr><td colspan="2">No expenses yet.</td></tr>
             {% endfor %}

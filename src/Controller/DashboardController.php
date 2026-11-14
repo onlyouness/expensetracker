@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Repository\ExpenseRepository;
+use BcMath\Number;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -14,9 +15,18 @@ final class DashboardController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function index(ExpenseRepository $expenseRepository): Response
     {
+        $total = $expenseRepository->findTotalAmounts($this->getUser());
+        $rows = $expenseRepository->findTotalsByCategory($this->getUser());
+
+        $totalNumber = new Number($total);
+        foreach ($rows as $i => $row) {
+            $rows[$i]['share'] = $totalNumber == 0
+                ? '0'
+                : (string) (new Number($row['total']) * 100 / $totalNumber)->round(1);
+        }
         return $this->render('dashboard/index.html.twig', [
-            "byCategory" => $expenseRepository->findTotalsByCategory($this->getUser()),
-            "total" => $expenseRepository->findTotalAmounts($this->getUser()),
+            "rows" => $rows,
+            "total" => $total,
         ]);
     }
 }
