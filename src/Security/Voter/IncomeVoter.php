@@ -7,12 +7,11 @@ use App\Entity\User;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\Vote;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
-use Symfony\Component\Security\Core\User\UserInterface;
 
 final class IncomeVoter extends Voter
 {
-    public const EDIT = 'INCOME_EDIT';
     public const VIEW = 'INCOME_VIEW';
+    public const EDIT = 'INCOME_EDIT';
     public const DELETE = 'INCOME_DELETE';
 
     protected function supports(string $attribute, mixed $subject): bool

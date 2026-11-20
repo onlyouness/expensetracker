@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\Entity\Expense;
 use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Flex\Response;
 
@@ -59,6 +60,22 @@ class ExpenseRepository extends ServiceEntityRepository
             ->getQuery()
             ->getArrayResult();
     }
+
+    public function findTotalBetween(User $owner, \DateTimeImmutable $from, \DateTimeImmutable $to): string
+    {
+        return $this->createQueryBuilder('r')
+            ->select('COALESCE(SUM(r.amount),0) AS total')
+            ->where('r.owner = :owner')
+            ->andWhere('r.spentAt >= :from')
+            ->andWhere('r.spentAt < :to')
+            ->setParameter('owner', $owner)
+            ->setParameter('from', $from, Types::DATE_IMMUTABLE)
+            ->setParameter('to', $to, Types::DATE_IMMUTABLE)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+
 
 
     //    /**

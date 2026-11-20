@@ -9,6 +9,7 @@
             <h1>Expense Stats</h1>
             <span>Total: {{ total }}</span>
             <span>Balance: {{ balance }}</span>
+            <span>{{ thisMonthStart|date('F Y') }} : {{ thisMonthTotal }}</span>
         </div>
         <table>
             {% for row in rows %}

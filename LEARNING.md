@@ -2,9 +2,9 @@
 
 ## ▶ Quick Resume
 
-**Last touched: 2026-11-14 · Steps done: 28 / 48**
+**Last touched: 2026-11-14 · Steps done: 29 / 48**
 
-**Next action:** M5 step 3: incomes and the balance (`Income` entity, `BalanceCalculator` service, Ch25).
+**Next action:** M5 step 4: this month vs last month (date ranges in queries).
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
@@ -73,6 +73,12 @@ Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP 
 
 _(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
 
+- **2026-11-14** — Ch25: `Income` entity (owner NOT NULL straight away, because the table is new and empty) with a
+  full CRUD plus `IncomeVoter` (went beyond the lesson). First service: `final readonly BalanceCalculator`
+  (autowired repositories, `Number` subtraction), and the dashboard shows an exact balance.
+  Gaps found in review, all fixed: delete without `flush()` (the flash lied and the row stayed), show passed
+  `incomes` but the template used `income` (500), `receivedAt` was a TIMESTAMP (Ch10 trap again, fixed by a
+  new migration), and copy-pasted `income.category` lines.
 - **2026-11-14** — Ch24: money. Floats lie (`0.1+0.2 != 0.3`, `(int)(0.29*100)` = 28). DECIMAL comes back as a
   string on purpose. Added `bcmath` to Dockerfile.dev plus `ext-bcmath` in composer.json, and tried `bcadd` and
   `BcMath\Number` (PHP 8.4). The dashboard got a share % column computed with Number. Learned that BCMath is
