@@ -20,8 +20,9 @@ final class DashboardController extends AbstractController
         $thisMonth = $clock->now()->modify('first day of this month midnight');
         $nextMonth = $thisMonth->modify('+1 month');
         $lastMonth = $thisMonth->modify('-1 month');
-        // $lastMonthTotal = $expenseRepository->findTotalBetween($this->getUser(), $lastMonth, $thisMonth);
         $thisMonthTotal = $expenseRepository->findTotalBetween($this->getUser(), $thisMonth, $nextMonth);
+        $lastMonthTotal = $expenseRepository->findTotalBetween($this->getUser(), $lastMonth, $thisMonth);
+        $difference = new Number($thisMonthTotal) - new Number($lastMonthTotal);
         $total = $expenseRepository->findTotalAmounts($this->getUser());
         $rows = $expenseRepository->findTotalsByCategory($this->getUser());
         $totalNumber = new Number($total);
@@ -34,9 +35,11 @@ final class DashboardController extends AbstractController
             "rows" => $rows,
             "total" => $total,
             'balance' => $balanceCalculator->balanceFor($this->getUser()),
-            // 'lastMonthTotal' => $lastMonthTotal,
+            'lastMonthTotal' => $lastMonthTotal,
             'thisMonthTotal' => $thisMonthTotal,
-            'thisMonthStart' => $thisMonth
+            'thisMonthStart' => $thisMonth,
+            'lastMonthStart' => $lastMonth,
+            'difference' => (string) $difference
         ]);
     }
 }

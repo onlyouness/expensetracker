@@ -73,6 +73,11 @@ Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP 
 
 _(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
 
+- **2026-11-22** — Ch26: this month vs last month. Half-open ranges (`>= first of month`, `< first of next month`)
+  mean you never need to know the month's last day and each boundary day lands in exactly one month. Go to the 1st
+  *before* `±1 month` (Mar 31 − 1 month = Mar 3). Difference = `new Number(this) - new Number(last)`.
+  Gap: thought last month ends "Oct 31" and this month ends "today". Really `to` is the next 1st (Nov 1 / Dec 1).
+  Verified on scratch: Oct 30.00 / Nov 7.00 / diff -23.00, plus the empty-month and new-user cases.
 - **2026-11-22** — Solo work, reviewed: Category CRUD (`CategoryController`, `CategoryFormType`, templates)
   with `ROLE_USER` on the class and `ROLE_ADMIN` on write actions, plus `is_granted` in Twig. Bug found in review:
   deleting a category that has expenses gave a 500 (foreign key without ON DELETE). Fixed with
