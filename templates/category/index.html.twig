@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Categories{% endblock %}
+
+{% block body %}
+    <h1>Categories</h1>
+    <a href="{{ path('app_category_create') }}">Create</a>
+    <div>
+        {% for category in categories %}
+            <h4>{{ category.name }}</h4>
+            {% if is_granted('ROLE_ADMIN') %}
+            <a href="{{ path('app_category_edit',{'id': category.id }) }}">Edit</a>
+            <form action="{{ path('app_category_delete',{'id': category.id}) }}" method="post">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ category.id) }}">
+                <button type="submit">Delete</button>
+            </form>
+            {% endif %}
+        {% else %}
+            <p>No category yet</p>
+            
+        {% endfor %}
+    </div>
+{% endblock %}

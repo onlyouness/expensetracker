@@ -17,7 +17,7 @@ class Expense
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank]
-    #[Assert\Length(max:255)]
+    #[Assert\Length(max: 255)]
     private ?string $description = null;
 
     #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2)]
@@ -25,11 +25,12 @@ class Expense
     #[Assert\Positive]
     private ?string $amount = null;
 
-    #[ORM\Column(type:Types::DATE_IMMUTABLE)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
     #[Assert\NotNull]
     private ?\DateTimeImmutable $spentAt = null;
 
     #[ORM\ManyToOne(inversedBy: 'expenses')]
+    #[ORM\JoinColumn(onDelete: 'SET NULL')]
     private ?Category $category = null;
 
     #[ORM\ManyToOne(inversedBy: 'expenses')]

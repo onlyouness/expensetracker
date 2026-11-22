@@ -2,7 +2,7 @@
 
 ## ▶ Quick Resume
 
-**Last touched: 2026-11-14 · Steps done: 29 / 48**
+**Last touched: 2026-11-22 · Steps done: 29 / 48**
 
 **Next action:** M5 step 4: this month vs last month (date ranges in queries).
 Start the containers first with `docker compose up -d`.
@@ -73,6 +73,12 @@ Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP 
 
 _(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
 
+- **2026-11-22** — Solo work, reviewed: Category CRUD (`CategoryController`, `CategoryFormType`, templates)
+  with `ROLE_USER` on the class and `ROLE_ADMIN` on write actions, plus `is_granted` in Twig. Bug found in review:
+  deleting a category that has expenses gave a 500 (foreign key without ON DELETE). Fixed with
+  `#[ORM\JoinColumn(onDelete: 'SET NULL')]` plus migration Version20261122144704. Verified: deleting Food left Groceries
+  with no category. Lesson: Doctrine writes the rule, Postgres runs it (vs `cascade: ['remove']` in PHP).
+  Still open: Create link outside `is_granted`, `UniqueEntity('name')`, link to the show page.
 - **2026-11-14** — Ch25: `Income` entity (owner NOT NULL straight away, because the table is new and empty) with a
   full CRUD plus `IncomeVoter` (went beyond the lesson). First service: `final readonly BalanceCalculator`
   (autowired repositories, `Number` subtraction), and the dashboard shows an exact balance.
