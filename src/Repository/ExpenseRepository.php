@@ -8,12 +8,16 @@ use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\Persistence\ManagerRegistry;
+use Doctrine\ORM\Tools\Pagination\OffsetPaginator;
+use Doctrine\ORM\Tools\Pagination\Window;
+use Doctrine\ORM\Tools\Pagination\WindowPage;
 
 /**
  * @extends ServiceEntityRepository<Expense>
- */
+*/
 class ExpenseRepository extends ServiceEntityRepository
 {
+    public const PER_PAGE =2;
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Expense::class);
@@ -76,14 +80,15 @@ class ExpenseRepository extends ServiceEntityRepository
     }
 
     /**
-     * @return Expense[]
+     * @return WindowPage<Expense>
      */
-    public function findByFilter(User $owner, ExpenseFilter $filter): array
+    public function findByFilter(User $owner, ExpenseFilter $filter): WindowPage
     {
         $qb = $this->createQueryBuilder('e')
             ->where('e.owner = :owner')
             ->setParameter('owner', $owner)
-            ->orderBy('e.spentAt', 'DESC');
+            ->orderBy('e.spentAt', 'DESC')
+            ->addOrderBy('e.id', 'DESC');
 
         if ($filter->category) {
             $qb->andWhere('e.category = :category')
@@ -99,7 +104,8 @@ class ExpenseRepository extends ServiceEntityRepository
                 ->setParameter('to', $to, Types::DATE_IMMUTABLE);
         }
 
-        return $qb->getQuery()->getResult();
+        return (new OffsetPaginator(fetchJoinCollection: false))
+            ->paginate($qb, Window::fromPageNumberAndSize($filter->page, self::PER_PAGE));
     }
 
 

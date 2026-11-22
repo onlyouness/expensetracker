@@ -36,6 +36,16 @@
         {% else %}
             <p>No Expense For Now </p>
         {% endfor %}
+
+        <nav>
+            Page {{ expenses.pageNumber }} of {{ expenses.pageCount }} ({{ expenses.totalCount }} expenses)
+            {% if expenses.hasPreviousPage %}
+                <a href="{{ path('app_expense_index', app.request.query.all|merge({page: expenses.pageNumber - 1})) }}">Previous</a>
+            {% endif %}
+            {% if expenses.hasNextPage %}
+                <a href="{{ path('app_expense_index', app.request.query.all|merge({page: expenses.pageNumber + 1})) }}">Next</a>
+            {% endif %}
+        </nav>
     </div>
     
 {% endblock %}
