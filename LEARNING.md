@@ -2,9 +2,9 @@
 
 ## ▶ Quick Resume
 
-**Last touched: 2026-11-22 · Steps done: 29 / 48**
+**Last touched: 2026-11-22 · Steps done: 30 / 45**
 
-**Next action:** M5 step 4: this month vs last month (date ranges in queries).
+**Next action:** M5 step 5: filters and pagination (query string parameters and a paginator). Last step of M5.
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
