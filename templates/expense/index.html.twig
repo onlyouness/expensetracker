@@ -8,6 +8,19 @@
             <h4>Total Expenses: {{ total }}</h4>
             <a href="{{ path('app_expense_create') }}">Create</a>
         </div>
+        
+        <form method="get" action="{{ path('app_expense_index') }}">
+            <select name="category">
+                <option value="">All categories</option>
+                {% for category in categories %}
+                    <option value="{{ category.id }}" {{ filter.category == category.id ? 'selected' }}>{{ category.name }}</option>
+                {% endfor %}
+            </select>
+            <input type="month" name="month" value="{{ filter.month }}">
+            <button type="submit">Filter</button>
+            <a href="{{ path('app_expense_index') }}">Reset</a>
+        </form>
+
         {% for expense in expenses %}
             <div>
                 <h2>{{ expense.description }}</h2>

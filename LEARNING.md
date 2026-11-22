@@ -4,7 +4,7 @@
 
 **Last touched: 2026-11-22 · Steps done: 30 / 45**
 
-**Next action:** M5 step 5: filters and pagination (query string parameters and a paginator). Last step of M5.
+**Next action:** M5 step 5, Part B: pagination on /expense (add `page` to ExpenseFilter, Doctrine Paginator on `$qb`). Last step of M5.
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
@@ -73,6 +73,12 @@ Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP 
 
 _(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
 
+- **2026-11-22** — Ch27 (Part A of m5-filter): filters on /expense via a readonly `ExpenseFilter` DTO and
+  `#[MapQueryString]` (installed `symfony/serializer`). `findByFilter()` keeps the QueryBuilder in `$qb` and adds an
+  `andWhere` only for filters that are set, with the owner check always on. Avoided the empty-month trap (`?month=`
+  gives `''`, and Regex skips empty values) with `if ($filter->month)`. Gap: wrote `$to = now()->modify('+1 month')`,
+  so every month ran up to Dec 22. Fixed with `$from->modify(...)`. Learned: no clock when the date comes from the
+  user, and never `new Clock()` (inject ClockInterface). Verified on scratch: two users, Oct 31 / Nov 1 boundaries, 404s.
 - **2026-11-22** — Ch26: this month vs last month. Half-open ranges (`>= first of month`, `< first of next month`)
   mean you never need to know the month's last day and each boundary day lands in exactly one month. Go to the 1st
   *before* `±1 month` (Mar 31 − 1 month = Mar 3). Difference = `new Number(this) - new Number(last)`.

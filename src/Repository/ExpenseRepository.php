@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\Dto\ExpenseFilter;
 use App\Entity\Expense;
 use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
@@ -72,6 +73,33 @@ class ExpenseRepository extends ServiceEntityRepository
             ->setParameter('to', $to, Types::DATE_IMMUTABLE)
             ->getQuery()
             ->getSingleScalarResult();
+    }
+
+    /**
+     * @return Expense[]
+     */
+    public function findByFilter(User $owner, ExpenseFilter $filter): array
+    {
+        $qb = $this->createQueryBuilder('e')
+            ->where('e.owner = :owner')
+            ->setParameter('owner', $owner)
+            ->orderBy('e.spentAt', 'DESC');
+
+        if ($filter->category) {
+            $qb->andWhere('e.category = :category')
+                ->setParameter('category', $filter->category);
+        }
+
+        if ($filter->month) {
+            $from = \DateTimeImmutable::createFromFormat('!Y-m', $filter->month);
+            $to = $from->modify('+1 month');
+            $qb->andWhere('e.spentAt >= :from')
+                ->andWhere('e.spentAt < :to')
+                ->setParameter('from', $from, Types::DATE_IMMUTABLE)
+                ->setParameter('to', $to, Types::DATE_IMMUTABLE);
+        }
+
+        return $qb->getQuery()->getResult();
     }
 
 
