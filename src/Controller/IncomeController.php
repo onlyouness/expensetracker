@@ -15,7 +15,7 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-// #[IsGranted('ROLE_USER')]
+#[IsGranted('ROLE_USER')]
 final class IncomeController extends AbstractController
 {
     #[Route('/income', name: 'app_income_index')]
