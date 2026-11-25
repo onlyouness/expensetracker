@@ -17,7 +17,7 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class IncomeRepository extends ServiceEntityRepository
 {
-    public const PER_PAGE = 3;
+    public const PER_PAGE = 10;
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Income::class);

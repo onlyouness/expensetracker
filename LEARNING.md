@@ -2,9 +2,9 @@
 
 ## ▶ Quick Resume
 
-**Last touched: 2026-11-22 · Steps done: 30 / 45**
+**Last touched: 2026-11-25 · Steps done: 31 / 45**
 
-**Next action:** finish Ch28 (pagination, not committed yet): set `PER_PAGE = 10;`, fix ` */` on the class docblock, check /expense, commit. Then Claude does the final check, writes Ch28's "What happened", and ticks m5-filter. That finishes M5.
+**Next action:** M6 step 1: your first PHPUnit test (install `symfony/test-pack`, test `BalanceCalculator`).
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
@@ -73,6 +73,12 @@ Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP 
 
 _(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
 
+- **2026-11-25** — Ch28 (Part B of m5-filter, **M5 done**): pagination with Doctrine 3.7's `OffsetPaginator` + `Window`
+  (`Paginator` is deprecated, which I found by checking Context7 and `vendor/`). Added `int $page = 1` to the DTO, `PER_PAGE`, and the
+  nav with `app.request.query.all|merge`. Bugs: `?int $page` gave a 500 on `?page=`; with no tie-breaker, 40 rows showed but only
+  32 were different; a second `orderBy` replaced the date sort (fix: `addOrderBy('e.id', 'DESC')`). Then built the income filter +
+  pagination solo. Review caught: links pointing to `app_expense_index`, `DATETIME_IMMUTABLE` on a DATE column, and
+  `PER_PAGE = 2` committed. Fixed in b44de1c.
 - **2026-11-22** — Ch27 (Part A of m5-filter): filters on /expense via a readonly `ExpenseFilter` DTO and
   `#[MapQueryString]` (installed `symfony/serializer`). `findByFilter()` keeps the QueryBuilder in `$qb` and adds an
   `andWhere` only for filters that are set, with the owner check always on. Avoided the empty-month trap (`?month=`
