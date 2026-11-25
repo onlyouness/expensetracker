@@ -2,9 +2,9 @@
 
 ## ▶ Quick Resume
 
-**Last touched: 2026-11-25 · Steps done: 31 / 45**
+**Last touched: 2026-11-25 · Steps done: 32 / 45**
 
-**Next action:** M6 step 1: your first PHPUnit test (install `symfony/test-pack`, test `BalanceCalculator`).
+**Next action:** Ch30 (m6-functional): `tests/Controller/AccessTest.php` with WebTestCase: /login is public, and private pages redirect anonymous visitors (data provider). Break IncomeController's `#[IsGranted]` on purpose.
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
@@ -73,6 +73,11 @@ Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP 
 
 _(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
 
+- **2026-11-25** — Ch29 (m6-unit): installed `symfony/test-pack` (PHPUnit 13.4) and updated Twig to 3.31.1 after `composer audit`
+  reported 9 sandbox CVEs. First unit test: `tests/Service/BalanceCalculatorTest.php`, with 3 tests using `createStub` +
+  `willReturn` + `assertSame`. Bugs: an E from a typo (`findTotalAmount`, so the stub refused it) and an F from asserting the
+  calculator object instead of the return value. Skipped the "break it on purpose" step: whole-number inputs (`'100'`) wouldn't
+  catch the float bug. Commit a70c901.
 - **2026-11-25** — Ch28 (Part B of m5-filter, **M5 done**): pagination with Doctrine 3.7's `OffsetPaginator` + `Window`
   (`Paginator` is deprecated, which I found by checking Context7 and `vendor/`). Added `int $page = 1` to the DTO, `PER_PAGE`, and the
   nav with `app.request.query.all|merge`. Bugs: `?int $page` gave a 500 on `?page=`; with no tie-breaker, 40 rows showed but only
