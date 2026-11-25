@@ -4,7 +4,7 @@
 
 **Last touched: 2026-11-22 · Steps done: 30 / 45**
 
-**Next action:** M5 step 5, Part B: pagination on /expense (add `page` to ExpenseFilter, Doctrine Paginator on `$qb`). Last step of M5.
+**Next action:** finish Ch28 (pagination, not committed yet): set `PER_PAGE = 10;`, fix ` */` on the class docblock, check /expense, commit. Then Claude does the final check, writes Ch28's "What happened", and ticks m5-filter. That finishes M5.
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki

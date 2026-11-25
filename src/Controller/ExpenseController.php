@@ -28,8 +28,8 @@ class ExpenseController extends AbstractController
         $total = $expenseRepository->findTotalAmounts($this->getUser());
 
         return $this->render('expense/index.html.twig', [
-            'expenses' => $expenseRepository->findByFilter($this->getUser(),$filter),
-            'categories' => $categoryRepository->findBy([],['name'=>'ASC']),
+            'expenses' => $expenseRepository->findByFilter($this->getUser(), $filter),
+            'categories' => $categoryRepository->findBy([], ['name' => 'ASC']),
             'filter' => $filter,
             'total' => $total
         ]);

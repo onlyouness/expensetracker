@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Dto\IncomeFilter;
 use App\Entity\Income;
 use App\Form\IncomeFormType;
 use App\Repository\IncomeRepository;
@@ -10,6 +11,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
@@ -17,13 +19,16 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 final class IncomeController extends AbstractController
 {
     #[Route('/income', name: 'app_income_index')]
-    public function index(IncomeRepository $incomeRepository): Response
-    {
-        $incomes = $incomeRepository->findBy(['owner' => $this->getUser()], ['receivedAt' => 'DESC']);
+    public function index(
+        IncomeRepository $incomeRepository,
+        #[MapQueryString()] IncomeFilter $filter = new IncomeFilter(),
+    ): Response {
+        $incomes = $incomeRepository->findByFilter($this->getUser(), $filter);
         $total = $incomeRepository->findTotalAmounts($this->getUser());
         return $this->render('income/index.html.twig', [
             'incomes' => $incomes,
-            'total' => $total
+            'total' => $total,
+            'filter' => $filter
         ]);
     }
 

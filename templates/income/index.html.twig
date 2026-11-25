@@ -8,6 +8,11 @@
             <h4>Total incomes: {{ total }}</h4>
             <a href="{{ path('app_income_create') }}">Create</a>
         </div>
+        <form method="get" action="{{ path('app_income_index') }}">
+            <input type="month" name="month" value="{{ filter.month }}">
+            <button type="submit">Filter</button>
+            <a href="{{ path('app_income_index') }}">Reset</a>
+        </form>
         {% for income in incomes %}
             <div>
                 <h2>{{ income.description }}</h2>
@@ -22,6 +27,17 @@
         {% else %}
             <p>No incomes For Now </p>
         {% endfor %}
+
+         <nav>
+            Page {{ incomes.pageNumber }} of {{ incomes.pageCount }} ({{ incomes.totalCount }} incomes)
+            {% if incomes.hasPreviousPage %}
+                <a href="{{ path('app_income_index', app.request.query.all|merge({page: incomes.pageNumber - 1})) }}">Previous</a>
+            {% endif %}
+            {% if incomes.hasNextPage %}
+                <a href="{{ path('app_income_index', app.request.query.all|merge({page: incomes.pageNumber + 1})) }}">Next</a>
+            {% endif %}
+        </nav>
+
     </div>
     
 {% endblock %}
