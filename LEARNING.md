@@ -2,9 +2,9 @@
 
 ## ▶ Quick Resume
 
-**Last touched: 2026-11-25 · Steps done: 32 / 45**
+**Last touched: 2026-11-26 · Steps done: 33 / 45**
 
-**Next action:** Ch30 (m6-functional): `tests/Controller/AccessTest.php` with WebTestCase: /login is public, and private pages redirect anonymous visitors (data provider). Break IncomeController's `#[IsGranted]` on purpose.
+**Next action:** Ch31 (m6-testdb): Symfony 8.1.12 security update; `DATABASE_URL` in `.env.test`; create and migrate the test DB with `--env=test`; DAMA (allow-contrib); `IncomeControllerTest` (ownership + the Next-link regression).
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
@@ -73,6 +73,10 @@ Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP 
 
 _(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
 
+- **2026-11-26** — Ch30 (m6-functional): `tests/Controller/AccessTest.php`, a WebTestCase where /login is public and a data provider
+  checks that 6 private pages redirect anonymous visitors to /login. 10 tests, 19 assertions. Without the class `#[IsGranted]` on
+  IncomeController: /income gives a 500 (null user), and /income/create quietly shows the form to anonymous visitors (only my
+  extra row caught it). Commit f94ef88.
 - **2026-11-25** — Ch29 (m6-unit): installed `symfony/test-pack` (PHPUnit 13.4) and updated Twig to 3.31.1 after `composer audit`
   reported 9 sandbox CVEs. First unit test: `tests/Service/BalanceCalculatorTest.php`, with 3 tests using `createStub` +
   `willReturn` + `assertSame`. Bugs: an E from a typo (`findTotalAmount`, so the stub refused it) and an F from asserting the
