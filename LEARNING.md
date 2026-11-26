@@ -2,9 +2,9 @@
 
 ## ▶ Quick Resume
 
-**Last touched: 2026-11-26 · Steps done: 33 / 45**
+**Last touched: 2026-11-26 · Steps done: 34 / 45**
 
-**Next action:** Ch31 (m6-testdb): Symfony 8.1.12 security update; `DATABASE_URL` in `.env.test`; create and migrate the test DB with `--env=test`; DAMA (allow-contrib); `IncomeControllerTest` (ownership + the Next-link regression).
+**Next action:** Ch32 (m6-ci): GitHub Actions runs `composer audit` + PHPUnit with a Postgres service on every push. Last step of M6. (main is ~59 commits ahead of origin, so push first.)
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
@@ -73,6 +73,11 @@ Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP 
 
 _(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
 
+- **2026-11-26** — Ch31 (m6-testdb): Symfony 8.1.12 (11 advisories, commit 40fa80e). `DATABASE_URL` goes in `.env.test`
+  because `.env.local` is ignored in test. `expensetracker_test` via `--env=test` database:create + migrate. DAMA via its Flex recipe
+  (allow-contrib true). `IncomeControllerTest`: `loginUser`, ownership check, and a Next-link regression test with `clickLink` +
+  `assertRouteSame`. Bug: forgot the click, so the assertions checked page 1 and two passed by accident. 12 tests, 30 assertions.
+  Commit 99124e5.
 - **2026-11-26** — Ch30 (m6-functional): `tests/Controller/AccessTest.php`, a WebTestCase where /login is public and a data provider
   checks that 6 private pages redirect anonymous visitors to /login. 10 tests, 19 assertions. Without the class `#[IsGranted]` on
   IncomeController: /income gives a 500 (null user), and /income/create quietly shows the form to anonymous visitors (only my
