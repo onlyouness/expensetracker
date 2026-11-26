@@ -2,9 +2,9 @@
 
 ## ▶ Quick Resume
 
-**Last touched: 2026-11-26 · Steps done: 34 / 45**
+**Last touched: 2026-11-26 · Steps done: 35 / 45**
 
-**Next action:** Ch32 (m6-ci): GitHub Actions runs `composer audit` + PHPUnit with a Postgres service on every push. Last step of M6. (main is ~59 commits ahead of origin, so push first.)
+**Next action:** M7 step 1, ship it: start with a production Docker image (Claude checks the M7 step list in the Ledger first).
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
@@ -73,6 +73,10 @@ Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP 
 
 _(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
 
+- **2026-11-26** — Ch32 (m6-ci, **M6 done**): `.github/workflows/ci.yaml` runs on push/PR. It uses ubuntu-latest + a
+  postgres:16 service, setup-php 8.4 (bcmath, pdo_pgsql), and a real-env `DATABASE_URL` that beats `.env.test`. Steps:
+  `composer install` → `audit` → test db create + migrate → phpunit. main (3c4f04e) ✅. The throwaway branch `ci-red`
+  ❌ on assertRouteSame, exactly as predicted. Pushed ~60 commits.
 - **2026-11-26** — Ch31 (m6-testdb): Symfony 8.1.12 (11 advisories, commit 40fa80e). `DATABASE_URL` goes in `.env.test`
   because `.env.local` is ignored in test. `expensetracker_test` via `--env=test` database:create + migrate. DAMA via its Flex recipe
   (allow-contrib true). `IncomeControllerTest`: `loginUser`, ownership check, and a Next-link regression test with `clickLink` +
