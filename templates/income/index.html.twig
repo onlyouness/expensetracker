@@ -34,7 +34,7 @@
                 <a href="{{ path('app_income_index', app.request.query.all|merge({page: incomes.pageNumber - 1})) }}">Previous</a>
             {% endif %}
             {% if incomes.hasNextPage %}
-                <a href="{{ path('app_income_index', app.request.query.all|merge({page: incomes.pageNumber + 1})) }}">Next</a>
+                <a href="{{ path('app_expense_index', app.request.query.all|merge({page: incomes.pageNumber + 1})) }}">Next</a>
             {% endif %}
         </nav>
 
