@@ -1,0 +1,14 @@
+.git
+vendor
+var
+.github
+.env.local
+.env.*.local
+/tests
+/bin/phpunit
+Dockerfile.dev
+LEARNING.md
+/phpunit.dist.xml
+/.phpunit.cache/
+compose.yaml
+AGENTS.md

@@ -4,7 +4,7 @@
 
 **Last touched: 2026-11-26 · Steps done: 35 / 45**
 
-**Next action:** M7 step 1, ship it: start with a production Docker image (Claude checks the M7 step list in the Ledger first).
+**Next action:** Ch33 (m7-image): write `.dockerignore` + a multi-stage FrankenPHP `Dockerfile` (TODOs 1–6), build it, run it on :8081 against the dev DB, look inside.
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
