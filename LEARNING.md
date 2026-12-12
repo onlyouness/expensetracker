@@ -2,9 +2,9 @@
 
 ## ▶ Quick Resume
 
-**Last touched: 2026-12-09 · Steps done: 36 / 45**
+**Last touched: 2026-12-12 · Steps done: 38 / 45**
 
-**Next action:** Ch34 (m7-domain): Porkbun A record `expenses` → VPS; `when@prod` trusted_proxies in framework.yaml; docker save | ssh docker load; run on 127.0.0.1:8080 with ~/expensetracker/.env; Nginx server block + certbot.
+**Next action:** Ch36 (m7-cd): deploy on every push. CI builds the image and pushes it to ghcr.io, then the VPS pulls it, recreates the app container and runs migrations (no more `docker save | ssh`).
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
@@ -73,6 +73,12 @@ Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP 
 
 _(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
 
+- **2026-12-12** — Ch35 (m7-db): Postgres on the VPS: network `expensetracker`, container `expensetracker-db` (db.env, volume
+  `expensetracker_pgdata`, no port), app recreated with `--network`, migrations via `docker exec`, registered + ROLE_ADMIN via psql;
+  `/admin` works and the account survived deleting the db container. Gap: quotes in the `--env-file` gave "could not find driver".
+- **2026-12-12** — Ch34 (m7-domain): **live at https://expenses.younesslab.xyz** (Let's Encrypt, http→https 301). `when@prod`
+  trusted_proxies `private_ranges` + x-forwarded-for/proto, so `/expense` redirects to `https://…/login` and a login POST gets
+  past CSRF (500 = no DB yet, expected). `/_profiler` 404. Commit f140b59.
 - **2026-12-09** — Ch33 (m7-image): `.dockerignore` + a multi-stage FrankenPHP `Dockerfile` (base → build with
   `composer install --no-dev`, dump-autoload, dump-env, cache:warmup → final as www-data on :8080). 340 MB, `/_profiler` gives a 404
   with the prod error page. Gaps: ignore lines with wrong names (`.Dockerfile.dev`, `/phpunit.xml`) fail silently. Commit c37c80d.
