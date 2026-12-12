@@ -4,6 +4,9 @@ on:
   push:
   pull_request:
 
+env:
+  IMAGE: ghcr.io/onlyouness/expensetracker
+
 jobs:
   tests:
     runs-on: ubuntu-latest
@@ -39,9 +42,61 @@ jobs:
 
       - run: composer audit
 
-      # TODO 1: create the test database   (Ch31 Step 1, without "docker compose exec app")
       - run: php bin/console --env=test doctrine:database:create
-      # TODO 2: run the migrations on it    (don't forget -n: nobody is there to answer "yes")
       - run: php bin/console --env=test doctrine:migrations:migrate -n
-      # TODO 3: run the tests
       - run: php bin/phpunit 
+  
+  publish:
+    needs: tests
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:latest
+            ${{ env.IMAGE }}:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+    concurrency: deploy
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write SSH key
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "${{ secrets.VPS_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Pull, migrate, restart on VPS
+        run: |
+          ssh -i ~/.ssh/deploy_key "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" bash -s <<'EOF'
+          set -e
+          docker pull ${{ env.IMAGE }}:${{ github.sha }}
+          # TODO 3: run the migrations with the NEW image, in a throwaway container
+          #         (docker run --rm, on the expensetracker network, with the .env file,
+          #          then the image, then the Ch35 Step 5 console command)
+          docker rm -f expensetracker || true
+          # TODO 4: Ch35 Step 4's docker run, on one line, with the new image name
+          sleep 3
+          curl -sf -o /dev/null http://127.0.0.1:8080/login
+          docker image prune -f
+          EOF
