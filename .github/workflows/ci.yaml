@@ -91,11 +91,9 @@ jobs:
           ssh -i ~/.ssh/deploy_key "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" bash -s <<'EOF'
           set -e
           docker pull ${{ env.IMAGE }}:${{ github.sha }}
-          # TODO 3: run the migrations with the NEW image, in a throwaway container
-          #         (docker run --rm, on the expensetracker network, with the .env file,
-          #          then the image, then the Ch35 Step 5 console command)
+          docker run --rm --network expensetracker --env-file ~/expensetracker/.env ${{ env.IMAGE }}:${{ github.sha }} php bin/console doctrine:migrations:migrate --no-interaction
           docker rm -f expensetracker || true
-          # TODO 4: Ch35 Step 4's docker run, on one line, with the new image name
+          docker run -d --name expensetracker --restart unless-stopped --network expensetracker --env-file ~/expensetracker/.env -p 127.0.0.1:8080:8080 ${{ env.IMAGE }}:${{ github.sha }}
           sleep 3
           curl -sf -o /dev/null http://127.0.0.1:8080/login
           docker image prune -f
