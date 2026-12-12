@@ -2,9 +2,9 @@
 
 ## ▶ Quick Resume
 
-**Last touched: 2026-11-26 · Steps done: 35 / 45**
+**Last touched: 2026-12-09 · Steps done: 36 / 45**
 
-**Next action:** Ch33 (m7-image): write `.dockerignore` + a multi-stage FrankenPHP `Dockerfile` (TODOs 1–6), build it, run it on :8081 against the dev DB, look inside.
+**Next action:** Ch34 (m7-domain): Porkbun A record `expenses` → VPS; `when@prod` trusted_proxies in framework.yaml; docker save | ssh docker load; run on 127.0.0.1:8080 with ~/expensetracker/.env; Nginx server block + certbot.
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
@@ -73,6 +73,9 @@ Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP 
 
 _(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
 
+- **2026-12-09** — Ch33 (m7-image): `.dockerignore` + a multi-stage FrankenPHP `Dockerfile` (base → build with
+  `composer install --no-dev`, dump-autoload, dump-env, cache:warmup → final as www-data on :8080). 340 MB, `/_profiler` gives a 404
+  with the prod error page. Gaps: ignore lines with wrong names (`.Dockerfile.dev`, `/phpunit.xml`) fail silently. Commit c37c80d.
 - **2026-11-26** — Ch32 (m6-ci, **M6 done**): `.github/workflows/ci.yaml` runs on push/PR. It uses ubuntu-latest + a
   postgres:16 service, setup-php 8.4 (bcmath, pdo_pgsql), and a real-env `DATABASE_URL` that beats `.env.test`. Steps:
   `composer install` → `audit` → test db create + migrate → phpunit. main (3c4f04e) ✅. The throwaway branch `ci-red`
