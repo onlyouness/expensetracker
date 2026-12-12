@@ -2,9 +2,9 @@
 
 ## ▶ Quick Resume
 
-**Last touched: 2026-12-12 · Steps done: 38 / 45**
+**Last touched: 2026-12-12 · Steps done: 39 / 45**
 
-**Next action:** Ch36 (m7-cd): deploy on every push. CI builds the image and pushes it to ghcr.io, then the VPS pulls it, recreates the app container and runs migrations (no more `docker save | ssh`).
+**Next action:** Ch37 (m7-backup): pg_dump of expensetracker-db on a schedule (cron on the VPS), keep N days, then a real restore drill into a scratch database.
 Start the containers first with `docker compose up -d`.
 
 - Roadmap (tick steps here): https://claude.ai/artifact/PH8c84Uc4MvFVBLp718fki
@@ -73,6 +73,9 @@ Old code saved on a branch → minimal Symfony 8.1 skeleton → Docker dev (PHP 
 
 _(Newest first. One line per lesson: the date, what happened, and one gap if there is one.)_
 
+- **2026-12-12** — Ch36 (m7-cd): ci.yaml gets `publish` (ghcr.io, only a push to main) + `deploy` (SSH key `expensetracker_deploy`,
+  pull → migrate in a `--rm` container → swap → `curl -sf /login`, `concurrency: deploy`). The run for d53b18d is green.
+  Gap: e5f4d5d pushed empty TODOs, so deploy removed the live container and started nothing (502). Rescued by hand.
 - **2026-12-12** — Ch35 (m7-db): Postgres on the VPS: network `expensetracker`, container `expensetracker-db` (db.env, volume
   `expensetracker_pgdata`, no port), app recreated with `--network`, migrations via `docker exec`, registered + ROLE_ADMIN via psql;
   `/admin` works and the account survived deleting the db container. Gap: quotes in the `--env-file` gave "could not find driver".

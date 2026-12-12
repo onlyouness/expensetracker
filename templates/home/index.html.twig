@@ -3,5 +3,17 @@
 {% block title %}Home{% endblock %}
 
 {% block body %}
-    {{ note }}
+    <div class="card stack">
+        <h1>Know where your money goes.</h1>
+        <p class="muted">Log expenses and income, sort them by category, and see the month at a glance.</p>
+        <p>
+            {% if app.user %}
+                <a class="btn" href="{{ path('app_dashboard_index') }}">Open dashboard</a>
+                <a class="btn btn-ghost" href="{{ path('app_expense_create') }}">+ New expense</a>
+            {% else %}
+                <a class="btn" href="{{ path('app_registration_register') }}">Get started</a>
+                <a class="btn btn-ghost" href="{{ path('app_security_login') }}">Log in</a>
+            {% endif %}
+        </p>
+    </div>
 {% endblock %}

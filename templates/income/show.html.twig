@@ -1,15 +1,12 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}
-    Income {{ income.description }}
-{% endblock %}
+{% block title %}{{ income.description }}{% endblock %}
 
 {% block body %}
-    <div>
+    <div class="card narrow stack">
         <h1>{{ income.description }}</h1>
-        <p>Amount: {{ income.amount }}</p>
-        <p>Date: {{ income.receivedAt|date('d M Y') }}</p>
-        <a href="{{ path('app_income_index') }}">Back to list</a>
+        <p>Amount: <span class="money">{{ income.amount|number_format(2) }}</span></p>
+        <p class="muted">Received on {{ income.receivedAt|date('d M Y') }}</p>
+        <a href="{{ path('app_income_index') }}">← Back to income</a>
     </div>
 {% endblock %}
-

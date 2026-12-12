@@ -1,15 +1,14 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Registration{% endblock %}
+{% block title %}Register{% endblock %}
 
 {% block body %}
-
-
-    <div class="example-wrapper">
-        <h1>Hello, Please fill in your info</h1>
+    <div class="card narrow">
+        <h1>Create an account</h1>
         {{ form_start(form) }}
             {{ form_widget(form) }}
             <button type="submit">Register</button>
         {{ form_end(form) }}
+        <p class="muted">Already registered? <a href="{{ path('app_security_login') }}">Log in</a></p>
     </div>
 {% endblock %}

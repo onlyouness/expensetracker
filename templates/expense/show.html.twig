@@ -1,16 +1,13 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}
-    Expense {{ expense.description }}
-{% endblock %}
+{% block title %}{{ expense.description }}{% endblock %}
 
 {% block body %}
-    <div>
+    <div class="card narrow stack">
         <h1>{{ expense.description }}</h1>
-        <span>{{ expense.category.name ?? 'No category' }}</span>
-        <p>Amount: {{ expense.amount }}</p>
-        <p>Date: {{ expense.spentAt|date('d M Y') }}</p>
-        <a href="{{ path('app_expense_index') }}">Back to list</a>
+        <span class="tag">{{ expense.category.name ?? 'No category' }}</span>
+        <p>Amount: <span class="money">{{ expense.amount|number_format(2) }}</span></p>
+        <p class="muted">Spent on {{ expense.spentAt|date('d M Y') }}</p>
+        <a href="{{ path('app_expense_index') }}">← Back to expenses</a>
     </div>
 {% endblock %}
-

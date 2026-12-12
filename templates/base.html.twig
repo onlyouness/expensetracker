@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}Welcome{% endblock %} · Expense Tracker</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💸</text></svg>">
         {% block stylesheets %}
+            {{ include('_styles.html.twig') }}
         {% endblock %}
 
         {% block javascripts %}
@@ -19,35 +21,37 @@
     </head>
     <body>
         <header>
-            <strong>Expense Tracker</strong>
-            <nav>
-                <a href="{{ path('app_home_index') }}">Home</a>
-                <a href="{{ path('app_expense_index') }}">Expense</a>
-                <a href="{{ path('app_income_index') }}">Income</a>
-                {% if app.user %}
-                    <a href="{{ path('app_dashboard_index') }}">Dashboard</a>
-                {% endif %}
-                
-                {% if is_granted('ROLE_ADMIN') %}
-                    <a href="{{ path('app_admin_index') }}">Admin</a>
-                {% endif %}
-            </nav>
-            {% if app.user %}
-                <span>{{ app.user.userIdentifier }}</span>
-                <a href="{{ path('app_security_logout') }}">Log out</a>
-            {% else %}
-                <a href="{{ path('app_security_login') }}">Log in</a>
-                <a href="{{ path('app_registration_register') }}">Register</a>
-            {% endif %}
+            <div class="bar">
+                <a class="brand" href="{{ path('app_home_index') }}">💸 Expense Tracker</a>
+                <nav>
+                    {% if app.user %}
+                        <a href="{{ path('app_dashboard_index') }}">Dashboard</a>
+                    {% endif %}
+                    <a href="{{ path('app_expense_index') }}">Expenses</a>
+                    <a href="{{ path('app_income_index') }}">Income</a>
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <a href="{{ path('app_admin_index') }}">Admin</a>
+                    {% endif %}
+                </nav>
+                <div class="account">
+                    {% if app.user %}
+                        <span>{{ app.user.userIdentifier }}</span>
+                        <a href="{{ path('app_security_logout') }}">Log out</a>
+                    {% else %}
+                        <a href="{{ path('app_security_login') }}">Log in</a>
+                        <a href="{{ path('app_registration_register') }}">Register</a>
+                    {% endif %}
+                </div>
+            </div>
         </header>
-        
+
         <main>
             {% for message in app.flashes('success') %}
-                <p>{{ message }}</p>
+                <p class="flash">{{ message }}</p>
             {% endfor %}
 
             {% block body %}{% endblock %}
         </main>
-        <footer>Learning Symfony · 2026</footer>
+        <footer>Expense Tracker · Learning Symfony · 2026</footer>
     </body>
 </html>

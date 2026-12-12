@@ -3,49 +3,57 @@
 {% block title %}Expenses{% endblock %}
 
 {% block body %}
-    <div class="container">
+    <div class="toolbar">
         <div>
-            <h4>Total Expenses: {{ total }}</h4>
-            <a href="{{ path('app_expense_create') }}">Create</a>
+            <h1>Expenses</h1>
+            <span class="muted">Total: <span class="money">{{ total|number_format(2) }}</span></span>
         </div>
-        
-        <form method="get" action="{{ path('app_expense_index') }}">
-            <select name="category">
-                <option value="">All categories</option>
-                {% for category in categories %}
-                    <option value="{{ category.id }}" {{ filter.category == category.id ? 'selected' }}>{{ category.name }}</option>
-                {% endfor %}
-            </select>
-            <input type="month" name="month" value="{{ filter.month }}">
-            <button type="submit">Filter</button>
-            <a href="{{ path('app_expense_index') }}">Reset</a>
-        </form>
+        <a class="btn" href="{{ path('app_expense_create') }}">+ New expense</a>
+    </div>
 
+    <form class="filters" method="get" action="{{ path('app_expense_index') }}">
+        <select name="category">
+            <option value="">All categories</option>
+            {% for category in categories %}
+                <option value="{{ category.id }}" {{ filter.category == category.id ? 'selected' }}>{{ category.name }}</option>
+            {% endfor %}
+        </select>
+        <input type="month" name="month" value="{{ filter.month }}">
+        <button type="submit">Filter</button>
+        <a class="btn btn-ghost" href="{{ path('app_expense_index') }}">Reset</a>
+    </form>
+
+    <div class="stack">
         {% for expense in expenses %}
-            <div>
-                <h2>{{ expense.description }}</h2>
-                <span>{{ expense.category.name ?? 'No category' }}</span>
-                <p>Amount: {{ expense.amount }}</p>
-                <a href="{{ path('app_expense_show', {'id': expense.id}) }}">Show More</a>
-                <a href="{{ path('app_expense_edit', {'id': expense.id}) }}">Edit</a>
-                <form method="post" action="{{ path('app_expense_delete', {id: expense.id}) }}">
-                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ expense.id) }}">
-                    <button type="submit">Delete</button>
-                </form>
-            </div>
+            <article class="item">
+                <div>
+                    <h2><a href="{{ path('app_expense_show', {'id': expense.id}) }}">{{ expense.description }}</a></h2>
+                    <span class="tag">{{ expense.category.name ?? 'No category' }}</span>
+                    <span class="muted">{{ expense.spentAt|date('d M Y') }}</span>
+                </div>
+                <div class="actions">
+                    <span class="money">{{ expense.amount|number_format(2) }}</span>
+                    <a class="btn btn-ghost" href="{{ path('app_expense_edit', {'id': expense.id}) }}">Edit</a>
+                    <form method="post" action="{{ path('app_expense_delete', {id: expense.id}) }}" onsubmit="return confirm('Delete this expense?')">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ expense.id) }}">
+                        <button class="btn-danger" type="submit">Delete</button>
+                    </form>
+                </div>
+            </article>
         {% else %}
-            <p>No Expense For Now </p>
+            <p class="empty">No expenses yet. Add your first one.</p>
         {% endfor %}
+    </div>
 
-        <nav>
-            Page {{ expenses.pageNumber }} of {{ expenses.pageCount }} ({{ expenses.totalCount }} expenses)
+    <nav class="pager">
+        Page {{ expenses.pageNumber }} of {{ expenses.pageCount }} ({{ expenses.totalCount }} expenses)
+        <span>
             {% if expenses.hasPreviousPage %}
-                <a href="{{ path('app_expense_index', app.request.query.all|merge({page: expenses.pageNumber - 1})) }}">Previous</a>
+                <a class="btn btn-ghost" href="{{ path('app_expense_index', app.request.query.all|merge({page: expenses.pageNumber - 1})) }}">← Previous</a>
             {% endif %}
             {% if expenses.hasNextPage %}
-                <a href="{{ path('app_expense_index', app.request.query.all|merge({page: expenses.pageNumber + 1})) }}">Next</a>
+                <a class="btn btn-ghost" href="{{ path('app_expense_index', app.request.query.all|merge({page: expenses.pageNumber + 1})) }}">Next →</a>
             {% endif %}
-        </nav>
-    </div>
-    
+        </span>
+    </nav>
 {% endblock %}

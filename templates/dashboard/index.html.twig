@@ -3,22 +3,31 @@
 {% block title %}Dashboard{% endblock %}
 
 {% block body %}
+    <h1>Dashboard</h1>
 
-    <div class="">
-        <div>
-            <h1>Expense Stats</h1>
-            <span>Total: {{ total }}</span>
-            <span>Balance: {{ balance }}</span>
-            <span>{{ lastMonthStart|date('F Y') }} : {{ lastMonthTotal }}</span>
-            <span>{{ thisMonthStart|date('F Y') }} : {{ thisMonthTotal }}</span>
-            <span>Difference - {{ difference }}</span>
-        </div>
-        <table>
-            {% for row in rows %}
-                <tr><td>{{ row.category }}</td><td>{{ row.total }}</td><td>{{ row.share }}</td></tr>
-            {% else %}
-                <tr><td colspan="2">No expenses yet.</td></tr>
-            {% endfor %}
-        </table>
+    <div class="stats">
+        <div class="stat"><span>Balance</span><strong>{{ balance|number_format(2) }}</strong></div>
+        <div class="stat"><span>Total spent</span><strong>{{ total|number_format(2) }}</strong></div>
+        <div class="stat"><span>{{ thisMonthStart|date('F Y') }}</span><strong>{{ thisMonthTotal|number_format(2) }}</strong></div>
+        <div class="stat"><span>{{ lastMonthStart|date('F Y') }}</span><strong>{{ lastMonthTotal|number_format(2) }}</strong></div>
+        <div class="stat"><span>Change vs last month</span><strong>{{ difference > 0 ? '+' }}{{ difference|number_format(2) }}</strong></div>
     </div>
+
+    <table>
+        <thead>
+            <tr><th>Category</th><th class="num">Total</th><th class="num">Share</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+                <tr>
+                    <td>{{ row.category ?? 'No category' }}</td>
+                    <td class="num">{{ row.total|number_format(2) }}</td>
+                    <td class="num">{{ row.share }}%</td>
+                    <td><div class="meter"><i style="width: {{ row.share }}%"></i></div></td>
+                </tr>
+            {% else %}
+                <tr><td colspan="4" class="muted">No expenses yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
 {% endblock %}
